@@ -1,16 +1,18 @@
 package org.book.store.model;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import org.antlr.v4.runtime.misc.NotNull;
 
+@Entity
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO )
     private int id;
     private String title;
     private String author;
+
+    @ManyToOne
+    @JoinColumn(name = "genre_id")
     private Genre genre;
     private String description;
     private byte[] image;
@@ -18,8 +20,7 @@ public class Book {
     public Book() {
     }
 
-    public Book(int id, String title, String author, Genre genre, String description, byte[] image) {
-        this.id = id;
+    public Book(String title, String author, Genre genre, String description, byte[] image) {
         this.title = title;
         this.author = author;
         this.genre = genre;
@@ -29,10 +30,6 @@ public class Book {
 
     public long getId() {
         return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getTitle() {
