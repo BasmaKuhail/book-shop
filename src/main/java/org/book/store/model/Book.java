@@ -9,20 +9,23 @@ public class Book {
     @GeneratedValue(strategy = GenerationType.AUTO )
     private int id;
     private String title;
-    private String author;
+
+    @Transient
+    private String author_name;
 
     @ManyToOne
     @JoinColumn(name = "genre_id")
     private Genre genre;
+
     private String description;
     private byte[] image;
 
     public Book() {
     }
 
-    public Book(String title, String author, Genre genre, String description, byte[] image) {
+    public Book(String title, String author_name, Genre genre, String description, byte[] image) {
         this.title = title;
-        this.author = author;
+        this.author_name = author_name;
         this.genre = genre;
         this.description = description;
         this.image = image;
@@ -41,11 +44,11 @@ public class Book {
     }
 
     public String getAuthor() {
-        return author;
+        return author_name;
     }
 
-    public void setAuthor(String author) {
-        this.author = author;
+    public void setAuthor(String author_name) {
+        this.author_name = author_name;
     }
 
     public Genre getGenre() {
